@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8小節 北欧ポップス Groovebox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wood-dark: #0a1420;
+    --wood: #142236;
+    --wood-light: #1c2f47;
+    --panel: #101d2e;
+    --brass: #9fd8e8;
+    --brass-bright: #c3ebf5;
+    --teal: #8fd9b0;
+    --rust: #e0899f;
+    --cream: #eef3f5;
+    --muted: #7891a3;
+    --led-off: #1f3347;
+  }
+  *{ box-sizing: border-box; }
+  body{
+    margin:0; padding:18px 14px 40px;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 34px),
+      radial-gradient(ellipse at 30% -10%, #1a2f4a 0%, var(--wood-dark) 55%);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .plate{
+    background: linear-gradient(180deg, var(--wood-light), var(--wood));
+    border: 1px solid rgba(0,0,0,0.4);
+    border-radius: 14px;
+    padding: 18px 16px 14px;
+    margin-bottom: 14px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 6px 18px rgba(0,0,0,0.4);
+    text-align:center;
+    position: relative;
+  }
+  .plate::before{
+    content:"";
+    position:absolute; inset: 6px;
+    border: 1px solid rgba(159,216,232,0.15);
+    border-radius: 10px;
+    pointer-events:none;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-style:italic;
+    font-size: 24px;
+    letter-spacing: 0.3px;
+    margin: 2px 0 2px;
+    color: var(--brass-bright);
+    text-shadow: 0 1px 0 rgba(0,0,0,0.5);
+  }
+  .subtitle{
+    font-family:'Space Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .power-dot{
+    display:inline-block; width:6px; height:6px; border-radius:50%;
+    background: var(--rust); margin-right:6px; vertical-align:middle;
+    box-shadow: 0 0 6px var(--rust);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.35;} }
+
+  #main-controls{
+    display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+    margin-bottom: 14px;
+  }
+  button{
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    font-size: 12.5px;
+    letter-spacing: 0.3px;
+    padding: 11px 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(0,0,0,0.35);
+    cursor: pointer;
+    color: var(--cream);
+    background: linear-gradient(180deg, #223650, #142335);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+    transition: transform 0.05s ease;
+  }
+  button:active{ transform: translateY(2px); box-shadow: 0 0 0 rgba(0,0,0,0.5); }
+
+  #playBtn{ background: linear-gradient(180deg, #a3e0cb, var(--teal)); color:#0a2018; border-color: rgba(0,0,0,0.5); }
+  #recordBtn{ background: linear-gradient(180deg, #ecacbe, var(--rust)); color:#250c15; }
+  #generateBtn{ background: linear-gradient(180deg, var(--brass-bright), var(--brass)); color:#08202a; }
+  #vinylBtn{ background: linear-gradient(180deg, #24405a, #16283c); }
+  #vinylBtn.on{ background: linear-gradient(180deg, var(--brass-bright), var(--brass)); color:#08202a; }
+  #reverbBtn{ background: linear-gradient(180deg, #24405a, #16283c); }
+  #reverbBtn.on{ background: linear-gradient(180deg, #a3e0cb, var(--teal)); color:#0a2018; }
+  #clearBtn{ background: linear-gradient(180deg, #3c4655, #232c38); }
+
+  .bpm-readout{
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--brass-bright);
+    background: #08131f;
+    border: 1px solid rgba(0,0,0,0.5);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display:flex; align-items:center; gap:8px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.6);
+  }
+  .bpm-readout button{
+    padding: 3px 8px; font-size: 12px; border-radius:5px;
+    background: #16283c; box-shadow:none;
+  }
+
+  .section{
+    background: var(--panel);
+    border: 1px solid rgba(0,0,0,0.4);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 4px 12px rgba(0,0,0,0.25);
+  }
+  .section-title{
+    font-family:'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  #pattern-tabs{ display:flex; gap:5px; flex-wrap:wrap; }
+  .pattern-tab{
+    font-family:'Space Mono', monospace;
+    padding: 7px 10px; font-size: 11.5px;
+    background:#16283c; color: var(--muted);
+    border-radius: 5px; cursor:pointer;
+    border: 1px solid rgba(0,0,0,0.4);
+    text-align: center; line-height: 1.3;
+  }
+  .pattern-tab .role-name{ display:block; font-size:8.5px; opacity:0.75; }
+  .pattern-tab.active{
+    background: var(--brass); color:#08202a; font-weight:700;
+    box-shadow: 0 0 8px rgba(159,216,232,0.5);
+  }
+
+  #arrangement{ display:flex; gap:6px; flex-wrap:wrap; justify-content:center; }
+  .bar-slot{
+    width: 54px; height: 54px;
+    background: #0a1523;
+    border: 2px solid var(--led-off);
+    border-radius: 8px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    cursor:pointer;
+    font-family:'Space Mono', monospace;
+    color: var(--cream);
+    position: relative;
+    transition: border-color 0.1s, box-shadow 0.1s;
+  }
+  .bar-slot:hover{ border-color: var(--teal); }
+  .bar-slot .barnum{ font-size:8px; color: var(--muted); position:absolute; top:4px; left:6px; }
+  .bar-slot .patname{ font-size:16px; font-weight:700; color: var(--brass-bright); }
+  .bar-slot.playing{
+    border-color: var(--brass-bright);
+    box-shadow: 0 0 14px rgba(195,235,245,0.6);
+    background: #16293e;
+  }
+
+  #sequencer{ }
+  .step-labels{ display:flex; margin-left: 98px; margin-bottom:6px; }
+  .step-labels > div{ width: 24px; text-align:center; font-size:9px; color: var(--muted); font-family:'Space Mono', monospace; }
+  .step-labels > div.beat{ color: var(--brass); }
+  .track-row{ display:flex; align-items:center; margin-bottom: 9px; gap: 10px; }
+  .track-label{ width: 88px; font-size: 12.5px; font-weight:600; font-family:'Inter',sans-serif; }
+  .track-sub{ display:block; font-size:9px; font-weight:400; color: var(--muted); font-family:'Space Mono', monospace; letter-spacing: 0.5px; }
+  .steps{ display:grid; grid-template-columns: repeat(16, 24px); gap: 4px; }
+  .step{
+    width: 24px; height: 24px;
+    background: #0a1523;
+    border: 2px solid var(--led-off);
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .step.beat-line{ border-left: 2px solid rgba(159,216,232,0.35); }
+  .step.active{
+    border-color: #fff;
+    background: var(--active-color);
+    box-shadow: 0 0 8px var(--active-color);
+  }
+  .step.playing{
+    transform: scale(1.18);
+    box-shadow: 0 0 14px #fff, 0 0 4px var(--active-color);
+  }
+
+  /* ベース専用：音程を縦位置で見せるミニ・ピアノロール表示 */
+  .step.bass-step{ position: relative; background: #0a1523; border-color: var(--led-off); }
+  .step.bass-step .bass-dot{
+    display:none;
+    position:absolute; left:50%; width: 12px; height: 6px;
+    border-radius: 3px; transform: translate(-50%, -50%);
+    background: var(--active-color, #7986cb);
+    box-shadow: 0 0 6px var(--active-color, #7986cb);
+  }
+  .step.bass-step.active .bass-dot{ display:block; }
+  .step.bass-step.active{ border-color: rgba(121,134,203,0.35); }
+  .step.bass-step .root-line{
+    position:absolute; left:2px; right:2px; top:50%; height:1px;
+    background: rgba(159,216,232,0.18); pointer-events:none;
+  }
+
+  /* ハイハット専用 */
+  .step.hihat-step.hat-open{ box-shadow: 0 0 12px #fff, 0 0 6px var(--active-color); border-color:#fff; }
+
+  .status{
+    text-align:center; margin-top: 10px;
+    font-family:'Space Mono', monospace;
+    font-size: 11.5px; color: var(--muted);
+    letter-spacing: 0.3px;
+  }
+
+  @media (max-width: 480px){
+    .steps{ grid-template-columns: repeat(16, 18px); }
+    .step{ width:18px; height:18px; }
+    .step-labels{ margin-left: 78px; }
+    .step-labels > div{ width:18px; }
+    .track-label{ width: 70px; font-size: 11px; }
+    .bar-slot{ width:42px; height:42px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="plate">
+  <div class="subtitle"><span class="power-dot"></span>AURORA NIGHT POP ENGINE</div>
+  <h1>8小節 北欧ポップス Groovebox</h1>
+  <div class="subtitle">切ないマイナーキー &middot; きらめくアルペジオ &middot; パンピング・パッド</div>
+</div>
+
+<div id="main-controls">
+  <button id="playBtn">▶ 8小節再生</button>
+  <button id="recordBtn">● 録音して保存</button>
+  <button id="formatToggleBtn">形式: WAV</button>
+  <button id="generateBtn">北欧ポップス生成</button>
+  <button id="reverbBtn" class="on">❄ アリーナ・リバーブ</button>
+  <button id="vinylBtn" class="on">◉ アナログ質感</button>
+  <button id="clearBtn">全部クリア</button>
+  <div class="bpm-readout">
+    <button id="bpmDown">−</button>
+    <span id="bpmValue">118</span> BPM
+    <button id="bpmUp">+</button>
+    <span id="swingReadout" style="margin-left:6px; color: var(--muted);"></span>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">コード進行（2小節ホールド・切ないマイナーキー）</div>
+  <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+    <button id="chordRandomBtn">🎲 コード進行をランダム生成</button>
+  </div>
+  <p id="chordLabel" style="font-family:'Space Mono', monospace; font-size:12px; color: var(--brass-bright); margin: 10px 2px 0;">—</p>
+</div>
+
+<div class="section">
+  <div class="section-title">編集中のパターン（クリックで切り替え／各パターンは曲構成上の役割が異なります）</div>
+  <div id="pattern-tabs"></div>
+</div>
+
+<div class="section">
+  <div class="section-title">8小節のアレンジメント（クリックでパターンを切り替え）</div>
+  <div id="arrangement"></div>
+</div>
+
+<div class="section" id="sequencer-section">
+  <div class="section-title">ステップグリッド（16分音符 × 1小節）</div>
+  <div id="sequencer"></div>
+</div>
+
+<p class="status" id="status">パターンを編集 → アレンジメントで配置 → 再生で8小節の北欧ポップス・グルーヴが流れます</p>
+
+<script>
+// ==================== データ構造 ====================
+let audioCtx, masterGain, warmthFilter, saturator, outputGain, masterOut;
+let reverbInput, reverbWet;
+let vinylNoiseSource, vinylNoiseGain;
+let isPlaying = false;
+let currentStep = 0;
+let currentBar = 0;
+let bpm = 118;
+let isRecording = false;
+let mediaRecorder, recordedChunks = [];
+let recordFormat = 'wav';
+let scriptNode, silentGain, recordedSamples = [];
+let vinylOn = true;
+let reverbOn = true;
+let arpIndex = 0;
+
+const PATTERN_KEYS = ['A','B','C','D','E','F','G','H'];
+const ROLE_NAMES = { A:'Intro', B:'Verse', C:'Pre-Chorus', D:'Chorus', E:'Bridge', F:'Breakdown', G:'Build', H:'Outro' };
+let currentPatternKey = 'A';
+const BAR_COUNT = 8;
+
+let patterns = {};
+PATTERN_KEYS.forEach(key => {
+  patterns[key] = {
+    kick:  new Array(16).fill(false),
+    clap:  new Array(16).fill(false),
+    hihat: new Array(16).fill(null),
+    bass:  new Array(16).fill(null),
+    arp:   new Array(16).fill(false),
+    pad:   new Array(16).fill(false),
+  };
+});
+
+let arrangement = new Array(BAR_COUNT).fill('A');
+
+const tracks = [
+  { id: 'kick',  name: 'キック',       sub: '4-ON-FLOOR',  color: '#c8543a' },
+  { id: 'clap',  name: 'クラップ',     sub: 'POP BACKBEAT', color: '#e0899f' },
+  { id: 'hihat', name: 'ハイハット',   sub: 'CRISP',        color: '#9fd8e8' },
+  { id: 'bass',  name: 'シンセベース', sub: 'PULSE',        color: '#7986cb' },
+  { id: 'arp',   name: 'アルペジオ',   sub: 'THE HOOK',     color: '#c3ebf5' },
+  { id: 'pad',   name: 'パッド',       sub: 'SIDECHAIN PUMP', color: '#8fd9b0' },
+];
+
+// ==================== コード進行（2小節ホールド・自然短調の切ないポップ進行） ====================
+let chordProgression = [];
+function chordForBar(barNum) {
+  return chordProgression[Math.floor(barNum / 2) % chordProgression.length];
+}
+
+const CHROMATIC = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const ROOT_POOL = [
+  { idx: 0, freq: 130.81 }, { idx: 2, freq: 146.83 }, { idx: 3, freq: 155.56 },
+  { idx: 4, freq: 164.81 }, { idx: 5, freq: 174.61 }, { idx: 7, freq: 196.00 },
+  { idx: 8, freq: 207.65 }, { idx: 9, freq: 220.00 }, { idx: 10, freq: 233.08 },
+  { idx: 11, freq: 246.94 }, { idx: 0, freq: 261.63 }, { idx: 2, freq: 293.66 },
+];
+const CHORD_QUALITIES = {
+  min9: { tensionIntervals: [3, 7, 10, 14], suffix: 'm9' },
+  maj9: { tensionIntervals: [4, 7, 11, 14], suffix: 'maj9' },
+  sus2: { tensionIntervals: [2, 7, 9, 14],  suffix: 'sus2' }, // 3rdを省いた「冷たく開いた」響き
+  min7: { tensionIntervals: [3, 7, 10, 12], suffix: 'm7' },
+};
+// 自然短調の度数（半音）：i=0, III=3, iv=5, v=7, VI=8, VII=10
+const CHORD_MOODS = [
+  { name: 'メランコリック・ポップ', degrees: [{ d: 0, q: 'min9' }, { d: 8, q: 'maj9' }, { d: 3, q: 'maj9' }, { d: 10, q: 'sus2' }] },
+  { name: 'アイシー・グルーヴ', degrees: [{ d: 0, q: 'min9' }, { d: 7, q: 'min7' }, { d: 8, q: 'maj9' }, { d: 3, q: 'maj9' }] },
+  { name: 'ダンスフロア哀愁', degrees: [{ d: 0, q: 'min7' }, { d: 10, q: 'sus2' }, { d: 8, q: 'maj9' }, { d: 10, q: 'sus2' }] },
+  { name: 'フォークトロニカ', degrees: [{ d: 0, q: 'min9' }, { d: 3, q: 'maj9' }, { d: 10, q: 'sus2' }, { d: 5, q: 'min7' }] },
+];
+
+function buildChord(rootFreq, rootChromIdx, deg, qualityKey) {
+  const q = CHORD_QUALITIES[qualityKey];
+  const chordRootFreq = rootFreq * Math.pow(2, deg / 12);
+  const tensions = q.tensionIntervals.map(iv => chordRootFreq * Math.pow(2, iv / 12));
+  const noteName = CHROMATIC[(rootChromIdx + deg) % 12];
+  return { root: chordRootFreq, tensions, label: noteName + q.suffix };
+}
+
+function randomizeChordProgression() {
+  const root = ROOT_POOL[Math.floor(Math.random() * ROOT_POOL.length)];
+  const mood = CHORD_MOODS[Math.floor(Math.random() * CHORD_MOODS.length)];
+  chordProgression = mood.degrees.map(deg => buildChord(root.freq, root.idx, deg.d, deg.q));
+  const labels = chordProgression.map(c => c.label + '×2小節');
+  const label = document.getElementById('chordLabel');
+  if (label) label.textContent = `${mood.name}： ${labels.join(' → ')}`;
+  const status = document.getElementById('status');
+  if (status) status.textContent = 'コード進行をランダムに変更しました（2小節ずつホールド）';
+}
+
+const BASS_TOKEN_SEMITONES = { root: 0, octave: 12 };
+const BASS_TOKEN_LABEL = { root: 'ルート', octave: 'オクターブ' };
+const BASS_TOKEN_VISUAL_TOP = { root: '55%', octave: '20%' };
+
+// ==================== Audio エンジン ====================
+function getAudioContext() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.9;
+
+    warmthFilter = audioCtx.createBiquadFilter();
+    warmthFilter.type = 'lowpass';
+    warmthFilter.frequency.value = 10500;
+    warmthFilter.Q.value = 0.2;
+
+    saturator = audioCtx.createWaveShaper();
+    saturator.curve = makeSaturationCurve(4); // クリーンでポリッシュされたポップ・サウンド
+    saturator.oversample = '2x';
+
+    outputGain = audioCtx.createGain();
+    outputGain.gain.value = 0.95;
+
+    masterOut = audioCtx.createGain();
+    masterOut.gain.value = 1.0;
+
+    masterGain.connect(warmthFilter);
+    warmthFilter.connect(saturator);
+    saturator.connect(outputGain);
+
+    outputGain.connect(masterOut);
+
+    setupArenaReverb();
+
+    masterOut.connect(audioCtx.destination);
+
+    setupVinylNoise();
+  }
+  return audioCtx;
+}
+
+function makeSaturationCurve(amount) {
+  const n = 1024;
+  const curve = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const x = (i * 2) / n - 1;
+    curve[i] = Math.tanh(x * (1 + amount * 0.05)) / Math.tanh(1 + amount * 0.05);
+  }
+  return curve;
+}
+
+// ---- 並列コムフィルター式の広めなリバーブ（アリーナ/ホール寄り、北欧ポップの「冷たく広い」空間感） ----
+function setupArenaReverb() {
+  reverbInput = audioCtx.createGain();
+  reverbWet = audioCtx.createGain();
+  reverbWet.gain.value = reverbOn ? 0.24 : 0;
+
+  const combTimes = [0.041, 0.053, 0.067, 0.079];
+  combTimes.forEach(t => {
+    const delay = audioCtx.createDelay(0.3);
+    delay.delayTime.value = t;
+    const fb = audioCtx.createGain();
+    fb.gain.value = 0.46;
+    const damp = audioCtx.createBiquadFilter();
+    damp.type = 'lowpass';
+    damp.frequency.value = 5200;
+
+    reverbInput.connect(delay);
+    delay.connect(damp);
+    damp.connect(fb);
+    fb.connect(delay);
+    damp.connect(reverbWet);
+  });
+
+  outputGain.connect(reverbInput);
+  reverbWet.connect(masterOut);
+}
+
+function setupVinylNoise(){
+  const bufferSize = audioCtx.sampleRate * 2;
+  const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  const data = buffer.getChannelData(0);
+  let lastOut = 0;
+  for (let i = 0; i < bufferSize; i++) {
+    const white = Math.random() * 2 - 1;
+    const crackle = Math.random() > 0.999 ? (Math.random() * 2 - 1) * 0.4 : 0;
+    lastOut = (lastOut + 0.02 * white) / 1.02;
+    data[i] = lastOut * 2 + crackle;
+  }
+  vinylNoiseSource = audioCtx.createBufferSource();
+  vinylNoiseSource.buffer = buffer;
+  vinylNoiseSource.loop = true;
+
+  const vinylFilter = audioCtx.createBiquadFilter();
+  vinylFilter.type = 'highpass';
+  vinylFilter.frequency.value = 2400;
+
+  vinylNoiseGain = audioCtx.createGain();
+  vinylNoiseGain.gain.value = vinylOn ? 0.01 : 0.0;
+
+  vinylNoiseSource.connect(vinylFilter);
+  vinylFilter.connect(vinylNoiseGain);
+  vinylNoiseGain.connect(masterOut);
+  vinylNoiseSource.start();
+}
+
+async function ensureAudio() {
+  const ctx = getAudioContext();
+  if (ctx.state === 'suspended') await ctx.resume();
+}
+
+// ---- キック：クリーンで芯のあるフォーオンザフロア ----
+function playKick(time, velocity) {
+  velocity = velocity || 1;
+  const ctx = audioCtx;
+  const osc = ctx.createOscillator(); osc.type = 'sine';
+  osc.frequency.setValueAtTime(150 + (Math.random() * 4 - 2), time);
+  const decay = 0.16 * (0.9 + Math.random() * 0.2);
+  osc.frequency.exponentialRampToValueAtTime(45, time + decay);
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(1.1 * velocity, time);
+  gain.gain.exponentialRampToValueAtTime(0.001, time + 0.32 * (0.9 + Math.random() * 0.2));
+  osc.connect(gain); gain.connect(masterGain);
+  osc.start(time); osc.stop(time + 0.36);
+
+  // アタックのクリック（ラジオ映えするパンチ）
+  const clickNoise = ctx.createBufferSource();
+  const buf = ctx.createBuffer(1, Math.max(1, ctx.sampleRate * 0.008), ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  clickNoise.buffer = buf;
+  const cf = ctx.createBiquadFilter(); cf.type = 'bandpass'; cf.frequency.value = 2500; cf.Q.value = 1.0;
+  const cg = ctx.createGain();
+  cg.gain.setValueAtTime(0.25 * velocity, time);
+  cg.gain.exponentialRampToValueAtTime(0.001, time + 0.01);
+  clickNoise.connect(cf); cf.connect(cg); cg.connect(masterGain);
+  clickNoise.start(time);
+}
+
+// ---- クラップ：複数のノイズ・バーストを重ねたポップ・クラップ ----
+function playClap(time, velocity) {
+  velocity = velocity || 1;
+  const ctx = audioCtx;
+  const offsets = [0, 0.012, 0.024, 0.038];
+  offsets.forEach((off, i) => {
+    const dur = 0.05;
+    const noise = ctx.createBufferSource();
+    const buffer = ctx.createBuffer(1, Math.max(1, ctx.sampleRate * dur), ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let n = 0; n < data.length; n++) data[n] = Math.random() * 2 - 1;
+    noise.buffer = buffer;
+    const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1700; f.Q.value = 1.3;
+    const g = ctx.createGain();
+    const peak = (i === offsets.length - 1 ? 0.4 : 0.22) * velocity;
+    g.gain.setValueAtTime(peak, time + off);
+    g.gain.exponentialRampToValueAtTime(0.001, time + off + dur);
+    noise.connect(f); f.connect(g); g.connect(masterGain);
+    noise.start(time + off);
+  });
+}
+
+// ---- ハイハット：クリーンでシャープ ----
+function playHiHat(time, type, velocity) {
+  velocity = velocity || 1;
+  const ctx = audioCtx;
+  const dur = (type === 'open' ? 0.2 : 0.045) * (0.9 + Math.random() * 0.2);
+  const gainVal = type === 'open' ? 0.22 : 0.18;
+  const noise = ctx.createBufferSource();
+  const buffer = ctx.createBuffer(1, Math.max(1, ctx.sampleRate * dur), ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  noise.buffer = buffer;
+  const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 8200;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(gainVal * velocity, time);
+  g.gain.exponentialRampToValueAtTime(0.001, time + dur);
+  noise.connect(f); f.connect(g); g.connect(masterGain);
+  noise.start(time);
+}
+
+// ---- シンセベース：パルシングする、フィルター開閉のある一音 ----
+function playBassNote(time, freq, velocity) {
+  const ctx = audioCtx;
+  const osc = ctx.createOscillator(); osc.type = 'sawtooth'; osc.frequency.value = freq;
+  const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 4;
+  f.frequency.setValueAtTime(220, time);
+  f.frequency.exponentialRampToValueAtTime(900, time + 0.03);
+  const decay = 0.22 * (0.85 + Math.random() * 0.3);
+  f.frequency.exponentialRampToValueAtTime(180, time + decay);
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.001, time);
+  g.gain.linearRampToValueAtTime(0.55 * velocity, time + 0.008);
+  g.gain.exponentialRampToValueAtTime(0.001, time + decay);
+  osc.connect(f); f.connect(g); g.connect(masterGain);
+  osc.start(time); osc.stop(time + decay + 0.05);
+}
+
+function playBass(time, barNum, token, velocity) {
+  velocity = velocity || 1;
+  const chord = chordForBar(barNum);
+  const rootFreq = chord.root / 2;
+  const semitone = BASS_TOKEN_SEMITONES[token] !== undefined ? BASS_TOKEN_SEMITONES[token] : 0;
+  const freq = rootFreq * Math.pow(2, semitone / 12);
+  playBassNote(time, freq, velocity);
+}
+
+// ---- アルペジオ（フック）：明るくきらめくプラック。コードのテンションを順番にアルペジオする ----
+function playArpNote(time, freq, velocity) {
+  const ctx = audioCtx;
+  const osc1 = ctx.createOscillator(); osc1.type = 'triangle'; osc1.frequency.value = freq * 0.997;
+  const osc2 = ctx.createOscillator(); osc2.type = 'sine'; osc2.frequency.value = freq * 1.003;
+  const mix = ctx.createGain(); mix.gain.value = 0.5;
+  osc1.connect(mix); osc2.connect(mix);
+  const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 4800; filter.Q.value = 0.6;
+  mix.connect(filter);
+  const ampEnv = ctx.createGain();
+  ampEnv.gain.setValueAtTime(0.0001, time);
+  ampEnv.gain.linearRampToValueAtTime(Math.max(0.02, velocity), time + 0.005);
+  const decay = 0.28 * (0.85 + Math.random() * 0.3);
+  ampEnv.gain.exponentialRampToValueAtTime(0.001, time + decay);
+  filter.connect(ampEnv); ampEnv.connect(masterGain);
+  osc1.start(time); osc2.start(time);
+  const stopT = time + decay + 0.08;
+  osc1.stop(stopT); osc2.stop(stopT);
+}
+
+function playArp(time, barNum, velocity) {
+  velocity = velocity || 1;
+  const chord = chordForBar(barNum);
+  const note = chord.tensions[arpIndex % chord.tensions.length];
+  arpIndex++;
+  playArpNote(time, note, 0.26 * velocity);
+}
+
+// ---- パッド：デチューンしたsawの氷のようなパッド。サイドチェイン風のパンピングを自前のゲイン・オートメーションで再現 ----
+function playPadVoice(time, freq, velocity, beatSec) {
+  const ctx = audioCtx;
+  const osc1 = ctx.createOscillator(); osc1.type = 'sawtooth'; osc1.frequency.value = freq * 0.998;
+  const osc2 = ctx.createOscillator(); osc2.type = 'sawtooth'; osc2.frequency.value = freq * 1.002;
+  const mix = ctx.createGain(); mix.gain.value = 0.5;
+  osc1.connect(mix); osc2.connect(mix);
+  const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 2600; filter.Q.value = 0.3;
+  mix.connect(filter);
+
+  const totalDur = beatSec * 4 * 0.98; // ほぼ1小節分
+  const ampEnv = ctx.createGain();
+  ampEnv.gain.setValueAtTime(0.0001, time);
+  ampEnv.gain.linearRampToValueAtTime(velocity, time + 0.25);
+
+  // 各拍でわずかに凹ませてポンピング感を出す（キックに同期）
+  for (let beat = 1; beat < 4; beat++) {
+    const beatTime = time + beat * beatSec;
+    ampEnv.gain.setValueAtTime(velocity, Math.max(beatTime - 0.03, time + 0.25));
+    ampEnv.gain.linearRampToValueAtTime(velocity * 0.32, beatTime + 0.05);
+    ampEnv.gain.linearRampToValueAtTime(velocity, beatTime + beatSec * 0.55);
+  }
+  ampEnv.gain.exponentialRampToValueAtTime(0.001, time + totalDur);
+
+  filter.connect(ampEnv); ampEnv.connect(masterGain);
+  osc1.start(time); osc2.start(time);
+  const stopT = time + totalDur + 0.1;
+  osc1.stop(stopT); osc2.stop(stopT);
+}
+
+function playPad(time, barNum, velocity) {
+  velocity = velocity || 1;
+  const chord = chordForBar(barNum);
+  const beatSec = stepSeconds() * 4;
+  const notes = chord.tensions.slice(1, 3); // 低いテンションを避けてクリーンな帯域に
+  notes.forEach((freq, i) => {
+    playPadVoice(time, freq, velocity * (0.4 - i * 0.08), beatSec);
+  });
+}
+
+function playSoundForTrack(trackId, time, barNum, val, velocity) {
+  if (trackId === 'kick') playKick(time, velocity);
+  else if (trackId === 'clap') playClap(time, velocity);
+  else if (trackId === 'hihat') playHiHat(time, val, velocity);
+  else if (trackId === 'bass') playBass(time, barNum, val, velocity);
+  else if (trackId === 'arp') playArp(time, barNum, velocity);
+  else if (trackId === 'pad') playPad(time, barNum, velocity);
+}
+
+// ==================== ① ベース：ルート中心のパルス ====================
+const BASS_CELLS = {
+  pulseSparse:      [ { s:0, d:'root' }, { s:8, d:'root' } ],
+  pulseQuarter:     [ { s:0, d:'root' }, { s:4, d:'root' }, { s:8, d:'root' }, { s:12, d:'root' } ],
+  pulseEighth:      [ { s:0, d:'root' }, { s:2, d:'root' }, { s:4, d:'root' }, { s:6, d:'root' },
+                       { s:8, d:'root' }, { s:10, d:'root' }, { s:12, d:'root' }, { s:14, d:'root' } ],
+  pulseEighthAccent:[ { s:0, d:'root' }, { s:2, d:'root' }, { s:4, d:'octave' }, { s:6, d:'root' },
+                       { s:8, d:'root' }, { s:10, d:'root' }, { s:12, d:'octave' }, { s:14, d:'root' } ],
+  none: [],
+};
+const ROLE_BASS_CELL = { A:'pulseSparse', B:'pulseQuarter', C:'pulseQuarter', D:'pulseEighthAccent', E:'pulseSparse', F:'none', G:'pulseEighth', H:'pulseSparse' };
+
+function buildBassFromCell(cellKey) {
+  const cell = BASS_CELLS[cellKey];
+  const arr = new Array(16).fill(null);
+  cell.forEach(hit => { arr[hit.s] = hit.d; });
+  return arr;
+}
+
+// ==================== ドラム：役割ごとの固定ポップ・ビート ====================
+const ROLE_DRUMS = {
+  A: { kick:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0], clap:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] }, // Intro：synth only
+  B: { kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0], clap:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0] },
+  C: { kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,1,0], clap:[0,0,0,0,1,0,0,0,0,0,1,0,1,0,0,0] },
+  D: { kick:[1,0,0,0,1,0,0,1,1,0,0,0,1,0,0,1], clap:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0] }, // Chorus：シンコペーション追加
+  E: { kick:[1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0], clap:[0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0] }, // Bridge：半分息を抜く
+  F: { kick:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0], clap:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] }, // Breakdown：完全に落とす
+  G: { kick:[1,0,1,0,1,0,0,1,1,0,1,0,1,0,1,1], clap:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,1] }, // Build：盛り上げ
+  H: { kick:[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0], clap:[0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0] }, // Outro：フェード
+};
+
+// ==================== ハイハット：クリーンな8分ベースの密度 ====================
+const ROLE_HAT_DENSITY = { A:0.1, B:0.5, C:0.65, D:0.75, E:0.3, F:0.05, G:0.85, H:0.15 };
+function generateHihat(role) {
+  const density = ROLE_HAT_DENSITY[role] !== undefined ? ROLE_HAT_DENSITY[role] : 0.5;
+  const arr = new Array(16).fill(null);
+  for (let s = 0; s < 16; s += 2) {
+    if (Math.random() < density) arr[s] = 'closed';
+  }
+  for (let s = 1; s < 16; s += 2) {
+    if (Math.random() < density * 0.3) arr[s] = 'closed';
+  }
+  if (role === 'D' && Math.random() < 0.4) arr[15] = 'open';
+  if (role === 'G' && Math.random() < 0.4) arr[14] = 'open';
+  return arr;
+}
+
+// ==================== ③ アルペジオ：役割ごとのトリガー密度（実際の音程は再生時にコードを巡回） ====================
+const ARP_CELLS = {
+  A: [0,6,10],
+  B: [0,3,6,9,12],
+  C: [0,2,4,6,8,10,12,14],
+  D: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], // コーラス：常時16分のアイコニックなアルペジオ
+  E: [0,4,8,12],
+  F: [0,8],
+  G: [0,2,4,6,8,10,12,14],
+  H: [0,6,12],
+};
+function generateArp(role) {
+  const arr = new Array(16).fill(false);
+  (ARP_CELLS[role] || []).forEach(s => { arr[s] = true; });
+  return arr;
+}
+
+// ==================== ④ パッド：常に鳴らして役割ごとに音量だけ変える ====================
+const ROLE_PAD_VELOCITY = { A:0.5, B:0.6, C:0.65, D:0.75, E:0.6, F:0.85, G:0.7, H:0.45 };
+
+// 8小節の構成テンプレート・プール（王道ポップスの曲構成）
+const ARRANGEMENT_TEMPLATES = [
+  ['A','B','C','D','B','C','D','H'],
+  ['A','B','D','B','D','E','D','H'],
+  ['A','B','C','D','F','D','G','H'],
+  ['A','B','D','E','B','D','G','H'],
+  ['A','B','C','D','B','F','D','H'],
+];
+
+// ==================== 全体生成 ====================
+function generateNordicPopGroove() {
+  PATTERN_KEYS.forEach((key) => {
+    const p = patterns[key];
+    const role = key;
+
+    const drums = ROLE_DRUMS[role];
+    p.kick = drums.kick.map(v => !!v);
+    p.clap = drums.clap.map(v => !!v);
+
+    p.hihat = generateHihat(role);
+    p.bass = buildBassFromCell(ROLE_BASS_CELL[role]);
+    p.arp = generateArp(role);
+
+    p.pad = new Array(16).fill(false);
+    p.pad[0] = true;
+  });
+
+  const template = ARRANGEMENT_TEMPLATES[Math.floor(Math.random() * ARRANGEMENT_TEMPLATES.length)];
+  arrangement = template.slice();
+
+  refreshAllUI();
+  document.getElementById('status').textContent = '北欧ポップス風の8小節グルーヴを生成しました！ 再生してみてください';
+}
+
+// ==================== UI ====================
+function createPatternTabs() {
+  const container = document.getElementById('pattern-tabs');
+  container.innerHTML = '';
+  PATTERN_KEYS.forEach(key => {
+    const tab = document.createElement('div');
+    tab.className = 'pattern-tab';
+    tab.innerHTML = `${key}<span class="role-name">${ROLE_NAMES[key]}</span>`;
+    if (key === currentPatternKey) tab.classList.add('active');
+    tab.onclick = () => {
+      currentPatternKey = key;
+      createPatternTabs();
+      createSequencer();
+    };
+    container.appendChild(tab);
+  });
+}
+
+function createArrangement() {
+  const container = document.getElementById('arrangement');
+  container.innerHTML = '';
+  arrangement.forEach((pat, index) => {
+    const slot = document.createElement('div');
+    slot.className = 'bar-slot';
+    slot.innerHTML = `<span class="barnum">${index + 1}</span><span class="patname">${pat}</span>`;
+    slot.title = ROLE_NAMES[pat];
+    slot.onclick = () => {
+      const currentIdx = PATTERN_KEYS.indexOf(pat);
+      const nextIdx = (currentIdx + 1) % PATTERN_KEYS.length;
+      arrangement[index] = PATTERN_KEYS[nextIdx];
+      createArrangement();
+    };
+    container.appendChild(slot);
+  });
+}
+
+function createSequencer() {
+  const container = document.getElementById('sequencer');
+  container.innerHTML = '';
+
+  const labels = document.createElement('div');
+  labels.className = 'step-labels';
+  for (let i = 0; i < 16; i++) {
+    const d = document.createElement('div');
+    d.textContent = i + 1;
+    if (i % 4 === 0) d.classList.add('beat');
+    labels.appendChild(d);
+  }
+  container.appendChild(labels);
+
+  const currentPattern = patterns[currentPatternKey];
+  const BASS_CYCLE = [null, 'root', 'octave'];
+  const HAT_CYCLE = [null, 'closed', 'open'];
+
+  tracks.forEach(track => {
+    const row = document.createElement('div');
+    row.className = 'track-row';
+
+    const label = document.createElement('div');
+    label.className = 'track-label';
+    label.style.color = track.color;
+    label.innerHTML = `${track.name}<span class="track-sub">${track.sub}</span>`;
+    row.appendChild(label);
+
+    const stepsDiv = document.createElement('div');
+    stepsDiv.className = 'steps';
+
+    for (let s = 0; s < 16; s++) {
+      const btn = document.createElement('button');
+      btn.className = 'step';
+      if (s % 4 === 0) btn.classList.add('beat-line');
+      btn.dataset.step = s;
+      btn.style.setProperty('--active-color', track.color);
+
+      if (track.id === 'bass') {
+        btn.classList.add('bass-step');
+        const rootLine = document.createElement('div');
+        rootLine.className = 'root-line';
+        btn.appendChild(rootLine);
+        const dot = document.createElement('div');
+        dot.className = 'bass-dot';
+        btn.appendChild(dot);
+
+        const setBassVisual = () => {
+          const val = currentPattern.bass[s];
+          if (val === null || val === undefined) {
+            btn.classList.remove('active');
+            btn.title = '';
+          } else {
+            btn.classList.add('active');
+            dot.style.top = BASS_TOKEN_VISUAL_TOP[val] || '55%';
+            btn.title = BASS_TOKEN_LABEL[val] || val;
+          }
+        };
+        setBassVisual();
+
+        btn.onclick = () => {
+          const val = currentPattern.bass[s];
+          const idx = BASS_CYCLE.indexOf(val);
+          currentPattern.bass[s] = BASS_CYCLE[(idx + 1) % BASS_CYCLE.length];
+          setBassVisual();
+        };
+      } else if (track.id === 'hihat') {
+        btn.classList.add('hihat-step');
+        const setHatVisual = () => {
+          const val = currentPattern.hihat[s];
+          btn.classList.remove('active', 'hat-open');
+          if (val === null || val === undefined) { btn.title = ''; return; }
+          btn.classList.add('active');
+          if (val === 'open') { btn.classList.add('hat-open'); btn.title = 'オープンハット'; }
+          else { btn.title = 'クローズドハット'; }
+        };
+        setHatVisual();
+        btn.onclick = () => {
+          const val = currentPattern.hihat[s];
+          const idx = HAT_CYCLE.indexOf(val);
+          currentPattern.hihat[s] = HAT_CYCLE[(idx + 1) % HAT_CYCLE.length];
+          setHatVisual();
+        };
+      } else {
+        if (currentPattern[track.id][s]) {
+          btn.classList.add('active');
+        }
+        btn.onclick = () => {
+          currentPattern[track.id][s] = !currentPattern[track.id][s];
+          btn.classList.toggle('active', !!currentPattern[track.id][s]);
+        };
+      }
+      stepsDiv.appendChild(btn);
+    }
+    row.appendChild(stepsDiv);
+    container.appendChild(row);
+  });
+}
+
+function refreshAllUI() {
+  createPatternTabs();
+  createArrangement();
+  createSequencer();
+}
+
+// ==================== 再生（ほぼストレート・クリーンなクオンタイズ + Humanize） ====================
+let schedulerHandle = null;
+let nextStepTime = 0;
+let scheduleStepIndex = 0;
+let scheduleBarIndex = 0;
+let uiQueue = [];
+const lookaheadMs = 25;
+const scheduleAheadTime = 0.12;
+
+const SWING_MIN_BPM = 96, SWING_MAX_BPM = 140;
+const SWING_MAX = 0.06, SWING_MIN = 0.01;
+function currentSwingAmount() {
+  const t = Math.max(0, Math.min(1, (bpm - SWING_MIN_BPM) / (SWING_MAX_BPM - SWING_MIN_BPM)));
+  return SWING_MAX - t * (SWING_MAX - SWING_MIN);
+}
+function updateSwingReadout() {
+  const el = document.getElementById('swingReadout');
+  if (el) el.textContent = `/ Feel ${Math.round(currentSwingAmount() * 100)}%`;
+}
+
+function stepSeconds() { return 60 / bpm / 4; }
+
+const TIMING_JITTER = { kick: 0.004, clap: 0.006, hihat: 0.008, bass: 0.005, arp: 0.006, pad: 0.01 };
+
+function scheduleStep(stepNum, barNum, time) {
+  const patKey = arrangement[barNum];
+  const pat = patterns[patKey];
+  tracks.forEach(track => {
+    const val = pat[track.id][stepNum];
+    const isOn = (track.id === 'bass' || track.id === 'hihat') ? (val !== null && val !== undefined) : !!val;
+    if (!isOn) return;
+    const jitterRange = TIMING_JITTER[track.id] || 0.008;
+    const jTime = time + (Math.random() * 2 - 1) * jitterRange;
+    let velocity = 0.88 + Math.random() * 0.24;
+    if (track.id === 'pad') velocity = ROLE_PAD_VELOCITY[patKey] !== undefined ? ROLE_PAD_VELOCITY[patKey] : 0.6;
+    playSoundForTrack(track.id, jTime, barNum, val, velocity);
+  });
+  uiQueue.push({ stepNum, barNum, time });
+}
+
+function advanceScheduler() {
+  scheduleStepIndex++;
+  if (scheduleStepIndex >= 16) {
+    scheduleStepIndex = 0;
+    scheduleBarIndex = (scheduleBarIndex + 1) % BAR_COUNT;
+  }
+}
+
+function schedulerLoop() {
+  while (nextStepTime < audioCtx.currentTime + scheduleAheadTime) {
+    const swing = (scheduleStepIndex % 2 === 1) ? stepSeconds() * currentSwingAmount() : 0;
+    scheduleStep(scheduleStepIndex, scheduleBarIndex, nextStepTime + swing);
+    nextStepTime += stepSeconds();
+    advanceScheduler();
+  }
+  schedulerHandle = setTimeout(schedulerLoop, lookaheadMs);
+}
+
+let uiRafHandle = null;
+function uiLoop() {
+  const now = audioCtx.currentTime;
+  while (uiQueue.length && uiQueue[0].time <= now) {
+    const ev = uiQueue.shift();
+    currentStep = ev.stepNum;
+    currentBar = ev.barNum;
+    highlightUI();
+  }
+  uiRafHandle = requestAnimationFrame(uiLoop);
+}
+
+function highlightUI() {
+  document.querySelectorAll('.step.playing').forEach(el => el.classList.remove('playing'));
+  document.querySelectorAll('.bar-slot.playing').forEach(el => el.classList.remove('playing'));
+
+  const barSlots = document.querySelectorAll('.bar-slot');
+  if (barSlots[currentBar]) barSlots[currentBar].classList.add('playing');
+
+  const patKey = arrangement[currentBar];
+  if (patKey !== currentPatternKey) return;
+  const pat = patterns[patKey];
+  tracks.forEach((track, rowIdx) => {
+    const row = document.querySelectorAll('.track-row')[rowIdx];
+    if (!row) return;
+    const btn = row.querySelector(`.step[data-step="${currentStep}"]`);
+    const val = pat[track.id][currentStep];
+    const isOn = (track.id === 'bass' || track.id === 'hihat') ? (val !== null && val !== undefined) : !!val;
+    if (btn && isOn) btn.classList.add('playing');
+  });
+}
+
+function startPlayback() {
+  stopPlayback();
+  nextStepTime = audioCtx.currentTime + 0.05;
+  scheduleStepIndex = 0;
+  scheduleBarIndex = 0;
+  uiQueue = [];
+  arpIndex = 0;
+  schedulerLoop();
+  uiLoop();
+}
+
+function stopPlayback() {
+  if (schedulerHandle) clearTimeout(schedulerHandle);
+  if (uiRafHandle) cancelAnimationFrame(uiRafHandle);
+  schedulerHandle = null;
+  uiRafHandle = null;
+  uiQueue = [];
+  document.querySelectorAll('.step.playing').forEach(el => el.classList.remove('playing'));
+  document.querySelectorAll('.bar-slot.playing').forEach(el => el.classList.remove('playing'));
+}
+
+function togglePlay() {
+  isPlaying = !isPlaying;
+  const btn = document.getElementById('playBtn');
+  if (isPlaying) {
+    ensureAudio().then(() => {
+      btn.textContent = '⏸ 停止';
+      startPlayback();
+    });
+  } else {
+    btn.textContent = '▶ 8小節再生';
+    stopPlayback();
+  }
+}
+
+// ==================== 録音 ====================
+function toggleRecord() {
+  if (recordFormat === 'wav') toggleRecordWav();
+  else toggleRecordWebm();
+}
+
+function toggleRecordWebm() {
+  const btn = document.getElementById('recordBtn');
+  if (!isRecording) {
+    ensureAudio().then(() => {
+      const dest = audioCtx.createMediaStreamDestination();
+      masterOut.connect(dest);
+      mediaRecorder = new MediaRecorder(dest.stream);
+      recordedChunks = [];
+      mediaRecorder.ondataavailable = e => recordedChunks.push(e.data);
+      mediaRecorder.onstop = () => {
+        masterOut.disconnect(dest);
+        const blob = new Blob(recordedChunks, { type: 'audio/webm' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `8bar_nordicpop_${Date.now()}.webm`;
+        a.click();
+        document.getElementById('status').textContent = 'WebMファイルを書き出しました';
+      };
+      mediaRecorder.start();
+      isRecording = true;
+      btn.textContent = '■ 録音停止';
+      document.getElementById('status').textContent = '8小節をWebMで録音中...';
+    });
+  } else {
+    if (mediaRecorder) mediaRecorder.stop();
+    isRecording = false;
+    btn.textContent = '● 録音して保存';
+  }
+}
+
+function toggleRecordWav() {
+  const btn = document.getElementById('recordBtn');
+  if (!isRecording) {
+    ensureAudio().then(() => {
+      recordedSamples = [];
+      const bufferSize = 4096;
+      scriptNode = audioCtx.createScriptProcessor(bufferSize, 1, 1);
+      silentGain = audioCtx.createGain();
+      silentGain.gain.value = 0;
+
+      masterOut.connect(scriptNode);
+      scriptNode.connect(silentGain);
+      silentGain.connect(audioCtx.destination);
+
+      scriptNode.onaudioprocess = (e) => {
+        recordedSamples.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+      };
+
+      isRecording = true;
+      btn.textContent = '■ 録音停止';
+      document.getElementById('status').textContent = '8小節をWAVで録音中...';
+    });
+  } else {
+    isRecording = false;
+    btn.textContent = '● 録音して保存';
+
+    if (scriptNode) {
+      scriptNode.onaudioprocess = null;
+      masterOut.disconnect(scriptNode);
+      scriptNode.disconnect();
+      if (silentGain) silentGain.disconnect();
+    }
+
+    const wavBlob = encodeWAV(recordedSamples, audioCtx.sampleRate);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(wavBlob);
+    a.download = `8bar_nordicpop_${Date.now()}.wav`;
+    a.click();
+    document.getElementById('status').textContent = 'WAVファイルを書き出しました';
+  }
+}
+
+function encodeWAV(chunks, sampleRate) {
+  let totalLength = 0;
+  chunks.forEach(c => { totalLength += c.length; });
+  const merged = new Float32Array(totalLength);
+  let offset = 0;
+  chunks.forEach(c => { merged.set(c, offset); offset += c.length; });
+
+  const bytesPerSample = 2;
+  const buffer = new ArrayBuffer(44 + merged.length * bytesPerSample);
+  const view = new DataView(buffer);
+
+  function writeString(v, off, str) {
+    for (let i = 0; i < str.length; i++) v.setUint8(off + i, str.charCodeAt(i));
+  }
+
+  writeString(view, 0, 'RIFF');
+  view.setUint32(4, 36 + merged.length * bytesPerSample, true);
+  writeString(view, 8, 'WAVE');
+  writeString(view, 12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * bytesPerSample, true);
+  view.setUint16(32, bytesPerSample, true);
+  view.setUint16(34, 16, true);
+  writeString(view, 36, 'data');
+  view.setUint32(40, merged.length * bytesPerSample, true);
+
+  let idx = 44;
+  for (let i = 0; i < merged.length; i++) {
+    let s = Math.max(-1, Math.min(1, merged[i]));
+    s = s < 0 ? s * 0x8000 : s * 0x7FFF;
+    view.setInt16(idx, s, true);
+    idx += 2;
+  }
+
+  return new Blob([view], { type: 'audio/wav' });
+}
+
+// ==================== 初期化 ====================
+function init() {
+  randomizeChordProgression();
+  generateNordicPopGroove();
+  refreshAllUI();
+
+  document.getElementById('playBtn').onclick = togglePlay;
+  document.getElementById('recordBtn').onclick = toggleRecord;
+  document.getElementById('formatToggleBtn').onclick = () => {
+    if (isRecording) return;
+    recordFormat = recordFormat === 'wav' ? 'webm' : 'wav';
+    document.getElementById('formatToggleBtn').textContent = '形式: ' + (recordFormat === 'wav' ? 'WAV' : 'WebM');
+  };
+  document.getElementById('generateBtn').onclick = generateNordicPopGroove;
+  document.getElementById('chordRandomBtn').onclick = randomizeChordProgression;
+  document.getElementById('reverbBtn').onclick = () => {
+    reverbOn = !reverbOn;
+    const btn = document.getElementById('reverbBtn');
+    btn.classList.toggle('on', reverbOn);
+    if (reverbWet) reverbWet.gain.value = reverbOn ? 0.24 : 0;
+  };
+  document.getElementById('vinylBtn').onclick = () => {
+    vinylOn = !vinylOn;
+    const btn = document.getElementById('vinylBtn');
+    btn.classList.toggle('on', vinylOn);
+    if (vinylNoiseGain) vinylNoiseGain.gain.value = vinylOn ? 0.01 : 0.0;
+  };
+  document.getElementById('clearBtn').onclick = () => {
+    PATTERN_KEYS.forEach(k => Object.keys(patterns[k]).forEach(t => {
+      const nullable = (t === 'bass' || t === 'hihat');
+      patterns[k][t].fill(nullable ? null : false);
+    }));
+    arrangement = new Array(BAR_COUNT).fill('A');
+    refreshAllUI();
+  };
+  document.getElementById('bpmUp').onclick = () => { bpm = Math.min(150, bpm + 2); document.getElementById('bpmValue').textContent = bpm; updateSwingReadout(); };
+  document.getElementById('bpmDown').onclick = () => { bpm = Math.max(90, bpm - 2); document.getElementById('bpmValue').textContent = bpm; updateSwingReadout(); };
+  updateSwingReadout();
+
+  document.getElementById('status').textContent = '北欧ポップス風8小節を生成しました。パターンやアレンジを編集して自分好みにしてください！';
+}
+
+window.onload = init;
+</script>
+
+</body>
+</html>
